@@ -1,41 +1,41 @@
 # DesktopZoomRecorder
 
-Windows 桌面录屏工具（WPF / .NET 8）：录制选定区域，自动记录鼠标点击，导出时在点击处平滑放大，并可叠加自定义鼠标指针和点击特效。适合录制软件演示、教程类视频。
+[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-A Windows desktop screen recorder (WPF / .NET 8) with click-zoom export: it records a selected region and your mouse clicks, then zooms in smoothly around each click when exporting.
+A Windows desktop screen recorder (WPF / .NET 8) with click-zoom export: record a selected region of your desktop, automatically capture mouse clicks, then zoom in smoothly around each click when exporting. You can also overlay a custom cursor and click effects. Built for software demos and tutorial videos.
 
-## 功能
+## Features
 
-- 选择桌面固定区域录制，支持固定区域预设
-- 记录录制期间的鼠标点击，导出时按点击位置自动放大（倍数、时长、提前量、平滑、合并范围可调）
-- 鼠标平滑跟随：导出时画面按鼠标轨迹移动
-- 自定义鼠标指针（内置图标或上传 PNG / JPG / ICO）与点击特效样式
-- 录制本机音频（WASAPI loopback）和麦克风，可选择音频设备
-- 导出预览编辑：裁剪片段、变速片段、缩放事件、音轨调整、画面比例
-- 基于 Windows Graphics Capture 捕获画面，使用 `ffmpeg` 编码导出 MP4
+- Record a fixed region of the desktop, with reusable region presets
+- Capture mouse clicks during recording and zoom in around each click on export (zoom factor, duration, lead-in, smoothing, and merge range are all adjustable)
+- Smooth mouse-follow: the exported view pans along your mouse movement
+- Custom cursor (built-in icons or your own PNG / JPG / ICO) and click-effect styles
+- Record system audio (WASAPI loopback) and microphone, with selectable audio devices
+- Export preview editor: trim segments, change segment speed, adjust zoom events, audio tracks, and aspect ratio
+- Screen capture via Windows Graphics Capture, MP4 encoding with `ffmpeg`
 
-## 运行要求
+## Requirements
 
-- Windows 10 19041 或更高版本
-- `ffmpeg`：安装版会自带 `ffmpeg.exe`；从源码运行时需保证命令行可直接执行 `ffmpeg`，或把 `ffmpeg.exe` 放到程序目录
+- Windows 10 version 19041 or later
+- `ffmpeg`: the installer bundles `ffmpeg.exe`; when running from source, make sure `ffmpeg` is on your PATH or place `ffmpeg.exe` next to the program
 
-## 从源码构建
+## Build from source
 
-需要 .NET 8 SDK：
+Requires the .NET 8 SDK:
 
 ```powershell
 dotnet build -c Release
 dotnet run -c Release
 ```
 
-发布 Windows x64 自包含版本与安装包的流程见 [RELEASE.md](RELEASE.md)。
+See [RELEASE.md](RELEASE.md) for publishing the self-contained Windows x64 build and installer.
 
-## 使用方式
+## How to use
 
-1. 点击“选择录制区域”，框选要录制的桌面区域。
-2. 按需调整输出文件、帧率、点击放大、鼠标和音频设置。
-3. 点击“开始录制”，录制中可暂停。
-4. 点击“停止录制并打开预览”，在预览中调整裁剪、变速和缩放事件后导出 MP4。
+1. Click "Select recording region" and drag to frame the area you want to record.
+2. Adjust the output file, frame rate, click-zoom, cursor, and audio settings as needed.
+3. Click "Start recording"; you can pause while recording.
+4. Click "Stop recording and open preview", adjust trimming, speed, and zoom events in the preview, then export the MP4.
 
 ## License
 
